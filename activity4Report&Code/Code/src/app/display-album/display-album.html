@@ -1,0 +1,126 @@
+<div class="album-details-container">
+  <!-- Animated Background Elements -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <div class="grid-pattern"></div>
+
+  <div class="container">
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-state text-center">
+      <div class="premium-spinner">
+        <div class="spinner-blade"></div>
+      </div>
+      <h4>Loading Album</h4>
+      <p>Please wait while we fetch the album details...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="error-state text-center">
+      <div class="error-icon">⚠️</div>
+      <h4>Error!</h4>
+      <p>{{ error }}</p>
+      <button class="btn-error" (click)="goBack()">
+        <span>← Go Back</span>
+      </button>
+    </div>
+
+    <!-- Album Details -->
+    <div *ngIf="!loading && album" class="album-card">
+      <div class="card-header-premium">
+        <h3 class="mb-0">{{ album.title }}</h3>
+      </div>
+      
+      <div class="card-body-premium">
+        <div class="row">
+          <div class="col-md-4">
+            <div class="image-wrapper">
+              <img [src]="album.image || 'assets/default-album.jpg'" 
+                   class="album-image" 
+                   [alt]="album.title">
+              <div class="image-overlay">
+                <span class="overlay-icon">🎵</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-8">
+            <h4 class="info-title">Album Information</h4>
+            
+            <div class="info-table">
+              <div class="info-row">
+                <span class="info-label">Artist:</span>
+                <span class="info-value">{{ album.artist }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Year:</span>
+                <span class="info-value">{{ album.year }}</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Description:</span>
+                <span class="info-value">{{ album.description }}</span>
+              </div>
+            </div>
+            
+            <!-- Tracks Section -->
+            <div *ngIf="album.tracks && album.tracks.length > 0" class="mt-4">
+              <div class="tracks-title">
+                <span>Tracks</span>
+                <span class="track-count">{{ album.tracks.length }}</span>
+              </div>
+              <div class="tracks-list">
+                <div *ngFor="let track of album.tracks" class="track-item">
+                  <div class="track-info">
+                    <span class="track-number">{{ track.number }}</span>
+                    <span class="track-title">{{ track.title }}</span>
+                  </div>
+                  <div class="track-actions">
+                    <a *ngIf="track.video" [href]="track.video" target="_blank" 
+                       class="track-btn video">
+                      <span>▶</span> Video
+                    </a>
+                    <button *ngIf="track.lyrics" class="track-btn lyrics" 
+                            (click)="showLyrics(track.lyrics)">
+                      <span>📝</span> Lyrics
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div *ngIf="album.tracks && album.tracks.length === 0" class="no-tracks">
+              <i>🎵</i>
+              <p>No tracks available for this album.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card-footer-premium">
+        <div class="action-group">
+          <button class="btn-premium btn-back" (click)="goBack()">
+            <span>←</span> Back
+          </button>
+          <div>
+            <button class="btn-premium btn-edit me-2" (click)="editAlbum()">
+              <span>✏️</span> Edit
+            </button>
+            <button class="btn-premium btn-delete" (click)="deleteAlbum()">
+              <span>🗑️</span> Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- No Album State -->
+    <div *ngIf="!loading && !album && !error" class="not-found-state">
+      <div class="not-found-icon">🎵</div>
+      <h4>Album Not Found</h4>
+      <p>No album data available. This might be an issue with the data loading.</p>
+      <button class="btn-primary-premium" (click)="goBack()">
+        ← Go Back
+      </button>
+    </div>
+  </div>
+</div>

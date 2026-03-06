@@ -1,0 +1,71 @@
+<div class="welcome-container">
+  <!-- Hero Section -->
+  <div class="hero-section text-center py-5 bg-primary text-white">
+    <div class="container">
+      <h1 class="display-4 fw-bold">🎵 My Music Collection</h1>
+      <p class="lead fs-3">Your Personal Music Library</p>
+      <div class="mt-4">
+        <a routerLink="/list-artists" class="btn btn-light btn-lg me-3">
+          Browse Artists
+        </a>
+        <a routerLink="/create" class="btn btn-outline-light btn-lg">
+          Add New Album
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features Section -->
+  <div class="container py-5">
+    <h2 class="text-center mb-5">Features</h2>
+    <div class="row g-4">
+      <div *ngFor="let feature of features" class="col-md-4">
+        <div class="card h-100 shadow-sm text-center">
+          <div class="card-body">
+            <div class="display-1 mb-3">{{ feature.icon }}</div>
+            <h3 class="card-title h5">{{ feature.title }}</h3>
+            <p class="card-text text-muted">{{ feature.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Stats Section -->
+  <div class="bg-light py-5">
+    <div class="container">
+      <h2 class="text-center mb-4">Your Music Collection</h2>
+      <div class="row text-center">
+        <div class="col-md-4">
+          <div class="display-4 fw-bold text-primary">0</div>
+          <p class="text-muted">Artists</p>
+        </div>
+        <div class="col-md-4">
+          <div class="display-4 fw-bold text-primary">0</div>
+          <p class="text-muted">Albums</p>
+        </div>
+        <div class="col-md-4">
+          <div class="display-4 fw-bold text-primary">0</div>
+          <p class="text-muted">Tracks</p>
+        </div>
+      </div>
+      <p class="text-center text-muted mt-4">
+        Start adding albums to build your collection!
+      </p>
+    </div>
+  </div>
+
+  <!-- Call to Action -->
+  <div class="container text-center py-5">
+    <h3>Ready to start?</h3>
+    <p class="lead mb-4">Browse artists or add your first album to get started</p>
+    <div>
+      <a routerLink="/list-artists" class="btn btn-primary btn-lg me-3">
+        Browse Artists
+      </a>
+      <a routerLink="/create" class="btn btn-success btn-lg">
+        Add Album
+      </a>
+    </div>
+  </div>
+</div>

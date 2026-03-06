@@ -1,0 +1,216 @@
+ .albums-container {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Card Styles */
+    .card {
+      border: none;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+      border-color: rgba(255, 107, 107, 0.3);
+    }
+
+    .card-img-top {
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      transition: transform 0.6s ease;
+    }
+
+    .card:hover .card-img-top {
+      transform: scale(1.05);
+    }
+
+    .card-body {
+      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.2));
+      padding: 1.25rem;
+    }
+
+    .card-title {
+      color: white;
+      font-weight: 700;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .card:hover .card-title {
+      color: #ff6b6b;
+    }
+
+    .card-text {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .card-text strong {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .card-footer {
+      background: rgba(0, 0, 0, 0.3);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 1rem;
+    }
+
+    /* Button Group */
+    .btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 30px !important;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4ecdc4, #45b7aa);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(78, 205, 196, 0.3);
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #ffd93d, #fdb827);
+      color: #1a1a1a;
+    }
+
+    .btn-warning:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(255, 217, 61, 0.3);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ff6b6b, #ee5253);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(255, 107, 107, 0.3);
+    }
+
+    .btn i {
+      font-size: 1rem;
+    }
+
+    /* Loading State */
+    .spinner-border {
+      width: 3rem;
+      height: 3rem;
+      color: #4ecdc4 !important;
+    }
+
+    /* Error State */
+    .alert-danger {
+      background: rgba(255, 107, 107, 0.1);
+      border: 1px solid rgba(255, 107, 107, 0.2);
+      border-radius: 12px;
+      color: #ff8a8a;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-outline-danger {
+      background: rgba(255, 107, 107, 0.1);
+      border: 1px solid rgba(255, 107, 107, 0.2);
+      color: #ff8a8a;
+      border-radius: 30px;
+      padding: 0.375rem 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-danger:hover {
+      background: rgba(255, 107, 107, 0.2);
+      border-color: rgba(255, 107, 107, 0.3);
+      color: #ff8a8a;
+      transform: translateY(-2px);
+    }
+
+    /* No Albums State */
+    .text-muted {
+      color: rgba(255, 255, 255, 0.4) !important;
+      font-size: 1.2rem;
+    }
+
+    /* Selected Album Section */
+    .mt-4 {
+      margin-top: 2rem !important;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .btn-group {
+        flex-direction: column;
+      }
+      
+      .btn {
+        width: 100%;
+      }
+      
+      .alert-danger {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* Hover Effects */
+    .card-img-top {
+      position: relative;
+    }
+
+    .card-img-top::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.5));
+      pointer-events: none;
+    }
+
+    /* Animation for cards */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .col-md-4 {
+      animation: fadeInUp 0.5s ease forwards;
+      animation-delay: calc(var(--animation-order) * 0.1s);
+    }

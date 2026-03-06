@@ -1,0 +1,100 @@
+<div class="artists-container">
+  <!-- Background Animation -->
+  <div class="background-animation">
+    <div class="gradient-sphere sphere-1"></div>
+    <div class="gradient-sphere sphere-2"></div>
+    <div class="gradient-sphere sphere-3"></div>
+    <div class="grid-pattern"></div>
+  </div>
+
+  <div class="content-wrapper">
+    <!-- Header Section -->
+    <div class="header-section">
+      <h1>
+        <i class="bi bi-vinyl-fill me-3"></i>
+        Music Collection
+      </h1>
+      <p>Discover and explore your favorite artists and their albums</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Artists List Column -->
+      <div class="col-lg-4">
+        <div class="artists-card">
+          <div class="card-header-modern">
+            <h2>
+              <i class="bi bi-people-fill"></i>
+              Artists
+            </h2>
+            <button class="btn-refresh" (click)="refreshArtists()" [disabled]="loading">
+              <i class="bi" [ngClass]="loading ? 'bi-arrow-repeat spin' : 'bi-arrow-repeat'"></i>
+              Refresh
+            </button>
+          </div>
+
+          <div class="card-body-modern">
+            <!-- Loading State -->
+            <div *ngIf="loading" class="loading-state">
+              <div class="loading-spinner">
+                <div class="spinner-ring-modern"></div>
+              </div>
+              <p>Loading artists...</p>
+            </div>
+
+            <!-- Error State -->
+            <div *ngIf="error && !loading" class="error-state">
+              <i class="bi bi-exclamation-triangle-fill"></i>
+              <p>{{ error }}</p>
+              <button class="btn-retry" (click)="refreshArtists()">
+                <i class="bi bi-arrow-repeat me-2"></i>
+                Try Again
+              </button>
+            </div>
+
+            <!-- Artists List -->
+            <div *ngIf="!loading && !error">
+              <div *ngIf="artists.length === 0" class="empty-state">
+                <i class="bi bi-emoji-frown"></i>
+                <p>No artists found</p>
+              </div>
+              
+              <div *ngIf="artists.length > 0" class="artists-list-container">
+                <ul class="artists-list">
+                  <li *ngFor="let artist of artists; let i = index" 
+                      class="artist-item"
+                      [class.active]="selectedArtist === artist"
+                      (click)="onSelectArtist(artist)"
+                      [style.animation-delay]="i * 0.05 + 's'">
+                    <div class="artist-info">
+                      <div class="artist-icon">
+                        <i class="bi" [ngClass]="getArtistIcon(artist)"></i>
+                      </div>
+                      <span class="artist-name">{{ artist }}</span>
+                    </div>
+                    <i class="bi bi-arrow-right-short artist-arrow"></i>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Albums Column -->
+      <div class="col-lg-8 albums-column">
+        <div *ngIf="selectedArtist; else noArtistSelected">
+          <app-list-albums 
+            [artistName]="selectedArtist">
+          </app-list-albums>
+        </div>
+        
+        <ng-template #noArtistSelected>
+          <div class="no-artist-selected">
+            <i class="bi bi-music-note-beamed"></i>
+            <h3>Select an artist to view their albums</h3>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</div>

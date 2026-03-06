@@ -1,0 +1,203 @@
+<div class="edit-album-container">
+  <!-- Background Decoration -->
+  <div class="bg-decoration">
+    <div class="circle circle-1"></div>
+    <div class="circle circle-2"></div>
+    <div class="circle circle-3"></div>
+  </div>
+
+  <div class="container py-5">
+    <!-- Header with Back Button -->
+    <div class="d-flex align-items-center mb-4">
+      <button class="btn btn-outline-light back-btn" (click)="cancel()">
+        <i class="bi bi-arrow-left"></i> Back
+      </button>
+      <h2 class="page-title ms-3 mb-0">Edit Album</h2>
+    </div>
+
+    <!-- Main Card -->
+    <div class="glass-card">
+      <!-- Loading State - Initial Load -->
+      <div *ngIf="loading && album.albumId === 0" class="loading-state">
+        <div class="spinner-wrapper">
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring-inner"></div>
+        </div>
+        <h4>Loading Album</h4>
+        <p class="text-muted">Please wait while we fetch the album details...</p>
+      </div>
+
+      <!-- Loading State - Updating -->
+      <div *ngIf="loading && album.albumId !== 0 && !saved" class="loading-state">
+        <div class="spinner-wrapper">
+          <div class="spinner-ring"></div>
+          <div class="spinner-ring-inner"></div>
+        </div>
+        <h4>Updating Album</h4>
+        <p class="text-muted">Saving your changes...</p>
+      </div>
+
+      <!-- Error State -->
+      <div *ngIf="error && !loading" class="error-state">
+        <div class="error-icon">
+          <i class="bi bi-exclamation-triangle"></i>
+        </div>
+        <h4>Oops! Something went wrong</h4>
+        <p class="error-message">{{ error }}</p>
+        <button class="btn btn-gradient mt-3" (click)="cancel()">
+          <i class="bi bi-arrow-left me-2"></i>Go Back
+        </button>
+      </div>
+
+      <!-- Edit Form -->
+      <div *ngIf="!loading && album.albumId !== 0" class="fade-in">
+        <!-- Album Cover Preview -->
+        <div class="cover-preview-section">
+          <div class="cover-preview-wrapper">
+            <img [src]="album.image || 'assets/default-album.jpg'" 
+                 alt="Album cover" 
+                 class="cover-preview"
+                 (error)="album.image = 'assets/default-album.jpg'">
+            <div class="cover-overlay">
+              <i class="bi bi-music-note-beamed"></i>
+            </div>
+          </div>
+          <div class="cover-info">
+            <h3>{{ album.title || 'Untitled Album' }}</h3>
+            <p class="text-muted">{{ album.artist || 'Unknown Artist' }}</p>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form (ngSubmit)="update()" #editForm="ngForm" class="edit-form">
+          <div class="row">
+            <!-- Left Column -->
+            <div class="col-lg-6">
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="bi bi-music-note me-2"></i>Album Title <span class="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="album.title"
+                  name="title"
+                  required
+                  #title="ngModel"
+                  placeholder="e.g., Back in Black"
+                  [class.is-invalid]="title.invalid && title.touched"
+                  [disabled]="saved">
+                <div class="invalid-feedback" *ngIf="title.invalid && title.touched">
+                  Album title is required
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="bi bi-person me-2"></i>Artist <span class="required">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="album.artist"
+                  name="artist"
+                  required
+                  #artist="ngModel"
+                  placeholder="e.g., AC/DC"
+                  [class.is-invalid]="artist.invalid && artist.touched"
+                  [disabled]="saved">
+                <div class="invalid-feedback" *ngIf="artist.invalid && artist.touched">
+                  Artist name is required
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="bi bi-calendar me-2"></i>Release Year
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="album.year"
+                  name="year"
+                  placeholder="e.g., 1980"
+                  [disabled]="saved">
+              </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="col-lg-6">
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="bi bi-card-text me-2"></i>Description
+                </label>
+                <textarea
+                  class="form-control"
+                  [(ngModel)]="album.description"
+                  name="description"
+                  rows="5"
+                  placeholder="Enter album description..."
+                  [disabled]="saved">
+                </textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="bi bi-image me-2"></i>Image URL
+                </label>
+                <input
+                  type="url"
+                  class="form-control"
+                  [(ngModel)]="album.image"
+                  name="image"
+                  placeholder="https://example.com/album-cover.jpg"
+                  [disabled]="saved">
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="action-buttons">
+            <button 
+              type="submit" 
+              class="btn btn-update"
+              [disabled]="editForm.invalid || saved">
+              <span *ngIf="!saved">
+                <i class="bi bi-check2-circle me-2"></i>Update Album
+              </span>
+              <span *ngIf="saved">
+                <i class="bi bi-check2-circle me-2"></i>Updated!
+              </span>
+            </button>
+            
+            <button 
+              type="button" 
+              class="btn btn-cancel"
+              (click)="cancel()"
+              [disabled]="saved">
+              <i class="bi bi-x-lg me-2"></i>Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Album Not Found -->
+      <div *ngIf="!loading && album.albumId === 0 && !error" class="not-found-state">
+        <div class="not-found-icon">
+          <i class="bi bi-emoji-frown"></i>
+        </div>
+        <h4>Album Not Found</h4>
+        <p class="text-muted">The album you're looking for doesn't exist or has been removed.</p>
+        <button class="btn btn-gradient mt-3" (click)="cancel()">
+          <i class="bi bi-arrow-left me-2"></i>Back to Artists
+        </button>
+      </div>
+
+      <!-- Success Message -->
+      <div *ngIf="saved && !loading" class="success-toast">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        Album updated successfully! Redirecting...
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,160 @@
+<div class="create-album-container">
+  <!-- Background Elements -->
+  <div class="bg-pattern"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="content-wrapper">
+    <!-- Header Section -->
+    <div class="header-section">
+      <h1>
+        <i class="bi bi-plus-circle-fill me-3" style="font-size: 2.5rem;"></i>
+        Create Album
+      </h1>
+      <p>Add a new masterpiece to your music collection</p>
+    </div>
+
+    <!-- Main Card -->
+    <div class="glass-card">
+      <!-- Loading Alert -->
+      <div *ngIf="loading" class="alert-modern alert-info-modern">
+        <i class="bi bi-info-circle-fill"></i>
+        <div>
+          <strong>Creating your album...</strong>
+          <div class="spinner-modern ms-3"></div>
+        </div>
+      </div>
+
+      <!-- Error Alert -->
+      <div *ngIf="error && !loading" class="alert-modern alert-danger-modern">
+        <i class="bi bi-exclamation-triangle-fill"></i>
+        <div>
+          <strong>Error:</strong> {{ error }}
+        </div>
+      </div>
+
+      <!-- Album Cover Preview -->
+      <div class="cover-preview">
+        <div class="preview-image" (click)="triggerImageUpload()">
+          <img [src]="album.image || 'assets/default-album.jpg'" 
+               alt="Album cover preview"
+               (error)="album.image = 'assets/default-album.jpg'">
+          <div class="preview-overlay">
+            <i class="bi bi-camera-fill"></i>
+          </div>
+        </div>
+        <p *ngIf="!album.image">Click to add album cover</p>
+        <p *ngIf="album.image">Preview your album cover</p>
+      </div>
+
+      <!-- Create Form -->
+      <form *ngIf="!loading" (ngSubmit)="onSubmit()" #createForm="ngForm" class="form-modern">
+        <!-- Title Field -->
+        <div class="form-group-modern">
+          <label class="form-label-modern">
+            <i class="bi bi-music-note-beamed"></i>
+            Album Title <span class="required-star">*</span>
+          </label>
+          <input
+            type="text"
+            class="input-modern"
+            [(ngModel)]="album.title"
+            name="title"
+            required
+            #title="ngModel"
+            placeholder="e.g., Back in Black"
+            [class.is-invalid]="title.invalid && title.touched">
+          <div *ngIf="title.invalid && title.touched" class="invalid-feedback-modern">
+            <i class="bi bi-exclamation-circle"></i>
+            Album title is required
+          </div>
+        </div>
+
+        <!-- Artist Field -->
+        <div class="form-group-modern">
+          <label class="form-label-modern">
+            <i class="bi bi-person-badge"></i>
+            Artist <span class="required-star">*</span>
+          </label>
+          <input
+            type="text"
+            class="input-modern"
+            [(ngModel)]="album.artist"
+            name="artist"
+            required
+            #artist="ngModel"
+            placeholder="e.g., AC/DC"
+            [class.is-invalid]="artist.invalid && artist.touched">
+          <div *ngIf="artist.invalid && artist.touched" class="invalid-feedback-modern">
+            <i class="bi bi-exclamation-circle"></i>
+            Artist name is required
+          </div>
+        </div>
+
+        <!-- Year Field -->
+        <div class="form-group-modern">
+          <label class="form-label-modern">
+            <i class="bi bi-calendar-event"></i>
+            Release Year
+          </label>
+          <input
+            type="text"
+            class="input-modern"
+            [(ngModel)]="album.year"
+            name="year"
+            placeholder="e.g., 1980">
+        </div>
+
+        <!-- Description Field -->
+        <div class="form-group-modern">
+          <label class="form-label-modern">
+            <i class="bi bi-card-text"></i>
+            Description
+          </label>
+          <textarea
+            class="input-modern"
+            [(ngModel)]="album.description"
+            name="description"
+            rows="4"
+            placeholder="Tell us about this album...">
+          </textarea>
+        </div>
+
+        <!-- Image URL Field -->
+        <div class="form-group-modern">
+          <label class="form-label-modern">
+            <i class="bi bi-image"></i>
+            Image URL
+          </label>
+          <input
+            type="url"
+            class="input-modern"
+            [(ngModel)]="album.image"
+            name="image"
+            placeholder="https://example.com/album-cover.jpg">
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button 
+            type="submit" 
+            class="btn-create"
+            [disabled]="createForm.invalid || loading">
+            <i class="bi" [ngClass]="loading ? 'bi-hourglass-split' : 'bi-check2-circle'"></i>
+            <span>{{ loading ? 'Creating...' : 'Create Album' }}</span>
+          </button>
+
+          <button
+            type="button"
+            class="btn-cancel-modern"
+            (click)="onCancel()"
+            [disabled]="loading">
+            <i class="bi bi-x-lg"></i>
+            <span>Cancel</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
